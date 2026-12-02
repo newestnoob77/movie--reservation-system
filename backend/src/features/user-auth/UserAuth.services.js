@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import { z } from "zod";
 import { UserModel } from "./UserModel.js";
 import { validate } from "../../utils/validate.js";
-import { ConflictError } from "../../middleware/ApplicationErrorHandler.js";
+import { AuthError, ConflictError } from "../../middleware/ApplicationErrorHandler.js";
 
 const registerSchema = z.object({
   userName: z
@@ -65,11 +65,21 @@ export const userAuthService = {
     };
   },
 
-  async login(input){
-    const {email,password} = validate(loginSchema,input);
-    const user = UserModel.findByEmail(email);
-    if(!user) throw new badRe
-  }
+  async login(input) {
+    const { email, password } = validate(loginSchema, input);
+    const user = await UserModel.findByEmail(email);
+    // Same message for unknown email and wrong password, so attackers can't probe which emails exist.
+    if (!user) throw new AuthError("Invalid email or password");
+
+    const isMatch = await bcrypt.compare(password, user.password_hash);
+    if (!isMatch) throw new AuthError("Invalid email or password");
+
+    const { password_hash, ...safeUser } = user;
+    return {
+      user: safeUser,
+      token: signToken(safeUser),
+    };
+  },
 };
 
 export default userAuthService;
