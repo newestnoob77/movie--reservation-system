@@ -1,6 +1,6 @@
 -- PostgreSQL schema for the movie reservation system
 
-CREATE TABLE IF NOT EXISTS users (
+ALTER TABLE users ADD COLUMN IF NOT EXISTS (
   id SERIAL PRIMARY KEY,
   username VARCHAR(100) NOT NULL,
   role VARCHAR(20) NOT NULL DEFAULT 'customer'
