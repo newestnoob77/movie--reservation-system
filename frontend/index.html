@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in – Movie reservations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/theater.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <div class="cinema" aria-hidden="true">
+        <div class="stage" id="stage"></div>
+        <p class="caption">
+          <span>Now showing <strong id="film-title"></strong></span>
+          <span>Tap the screen, a seat, or anyone watching.</span>
+        </p>
+      </div>
+
+      <section class="panel">
+        <p class="brand">Movie reservations</p>
+
+        <div class="content" id="auth">
+          <div class="switch" role="group" aria-label="Sign in or create an account">
+            <button type="button" data-mode="signin" aria-pressed="true">Sign in</button>
+            <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+          </div>
+
+          <h1 id="title">Sign in to book your seats</h1>
+
+          <form id="form" novalidate>
+            <div class="field" data-signup hidden>
+              <label for="userName">Username</label>
+              <input id="userName" name="userName" autocomplete="username" required minlength="3" maxlength="100" disabled aria-describedby="userName-error" />
+              <p class="error" id="userName-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required maxlength="255" aria-describedby="email-error" />
+              <p class="error" id="email-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72" aria-describedby="password-hint password-error" />
+              <p class="hint" id="password-hint" data-signup hidden>At least 8 characters.</p>
+              <p class="error" id="password-error"></p>
+            </div>
+
+            <p class="error" id="form-error" role="alert"></p>
+            <button class="submit" type="submit">Sign in</button>
+          </form>
+        </div>
+
+        <div class="content" id="signed-in" hidden>
+          <h1 id="welcome" tabindex="-1"></h1>
+          <p class="muted" id="signed-in-as"></p>
+          <button class="submit" type="button" id="sign-out">Sign out</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

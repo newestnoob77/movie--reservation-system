@@ -1,0 +1,353 @@
+.theater {
+  --glow: #ffb98a;
+  --rim: #ffddb8;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glow-stop {
+  stop-color: var(--glow);
+  transition: stop-color 0.9s;
+}
+
+.rim-light {
+  flood-color: var(--rim);
+}
+
+/* Screen light on the audience rises and falls with the picture */
+.spill {
+  animation: spill 7s ease-in-out infinite;
+}
+
+@keyframes spill {
+  30% { opacity: 0.7; }
+  55% { opacity: 0.95; }
+  72% { opacity: 0.78; }
+}
+
+.exit {
+  fill: #7df2ae;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.beam,
+.motes,
+.spill,
+.kernel,
+.ui * {
+  pointer-events: none;
+}
+
+/* Seats */
+.sb-hover,
+.sb-gold {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.seat.free {
+  cursor: pointer;
+}
+
+.seat.free:hover .sb-hover {
+  opacity: 1;
+}
+
+.seat.picked .sb-gold,
+.seat.mine .sb-gold {
+  opacity: 1;
+}
+
+/* People */
+.who {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition: transform 0.25s ease;
+}
+
+.who:hover {
+  transform: translateY(-3px);
+}
+
+.head {
+  transform-box: fill-box;
+  transform-origin: 50% 92%;
+}
+
+.tail {
+  transform-box: fill-box;
+  transform-origin: 50% 3%;
+}
+
+/* Arms rest pointing down behind the seat, hidden, and pivot at the shoulder */
+.arm {
+  opacity: 0;
+  transform: rotate(180deg);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.prop {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.burst,
+.kernel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.burst {
+  opacity: 0;
+}
+
+/* Speech bubbles, seat and name labels, drawn above the scene at a readable size */
+.bubble rect,
+.bubble path {
+  fill: #fff;
+}
+
+.bubble text {
+  fill: #1d1b2b;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.pill rect,
+.pill path {
+  fill: #4e58d6;
+}
+
+.pill text {
+  fill: #fff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.fx {
+  font-weight: 700;
+}
+
+.fx.zzz {
+  fill: #cfc8e8;
+}
+
+.fx.notes {
+  fill: #ffe3a3;
+}
+
+.fx.hearts {
+  fill: #f08da6;
+}
+
+/* Screen */
+.screen-hit {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.film {
+  display: none;
+}
+
+.film.on {
+  display: inline;
+}
+
+.sun {
+  animation: sink 16s ease-in-out infinite alternate;
+}
+
+@keyframes sink {
+  to { transform: translateY(22px); }
+}
+
+.wave {
+  animation: wave 3s linear infinite;
+}
+
+.wave.slow {
+  animation-duration: 5s;
+  animation-direction: reverse;
+}
+
+@keyframes wave {
+  to { transform: translateX(30px); }
+}
+
+.shimmer {
+  animation: shimmer 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes shimmer {
+  from { opacity: 0.45; }
+}
+
+.boat {
+  animation: sail 34s ease-in-out infinite alternate;
+}
+
+@keyframes sail {
+  to { transform: translateX(250px); }
+}
+
+.boat-bob {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg) translateY(2px); }
+}
+
+.birds {
+  animation: birds 18s ease-in-out infinite alternate;
+}
+
+@keyframes birds {
+  to { transform: translate(90px, -14px); }
+}
+
+.bird {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flap 0.45s ease-in-out infinite alternate;
+}
+
+@keyframes flap {
+  to { transform: scaleY(0.4); }
+}
+
+.cloud {
+  animation: drift 40s ease-in-out infinite alternate;
+}
+
+.cloud.b {
+  animation-duration: 55s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes drift {
+  to { transform: translateX(70px); }
+}
+
+.float {
+  animation: float 4.5s ease-in-out infinite alternate;
+}
+
+.float.b {
+  animation-duration: 5.8s;
+  animation-delay: -2s;
+}
+
+.float.c {
+  animation-duration: 3.7s;
+  animation-delay: -1s;
+}
+
+@keyframes float {
+  to { transform: translateY(-16px); }
+}
+
+.tram {
+  animation: tram 12s linear infinite;
+}
+
+@keyframes tram {
+  from { transform: translateX(-100px); }
+  to { transform: translateX(640px); }
+}
+
+.twinkle {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  to { opacity: 0.25; }
+}
+
+/* Old-projector character: flicker, scratches, and the reel-change cue */
+.flicker {
+  opacity: 0;
+  animation: flicker 2.8s steps(1) infinite;
+}
+
+@keyframes flicker {
+  8% { opacity: 0.07; }
+  10% { opacity: 0; }
+  36% { opacity: 0.1; }
+  38% { opacity: 0; }
+  61% { opacity: 0.05; }
+  63% { opacity: 0; }
+  84% { opacity: 0.08; }
+  86% { opacity: 0; }
+}
+
+.scratch {
+  opacity: 0;
+  animation: scratch 5.3s steps(1) infinite;
+}
+
+.scratch.b {
+  animation-duration: 3.7s;
+}
+
+@keyframes scratch {
+  20% { opacity: 0.45; transform: translateX(0); }
+  23% { opacity: 0; }
+  64% { opacity: 0.3; transform: translateX(220px); }
+  66% { opacity: 0; }
+}
+
+.ray {
+  opacity: 0.3;
+  animation: ray 3.4s ease-in-out infinite alternate;
+}
+
+.ray:nth-of-type(odd) {
+  animation-duration: 2.3s;
+}
+
+@keyframes ray {
+  from { opacity: 0.12; }
+  to { opacity: 0.5; }
+}
+
+.cue-mark,
+.flash {
+  opacity: 0;
+}
+
+.reel-change .cue-mark {
+  animation: cue 0.6s steps(1);
+}
+
+@keyframes cue {
+  0%, 50% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+.reel-change .flash {
+  animation: flash 0.45s 0.5s ease-out;
+}
+
+@keyframes flash {
+  30% { opacity: 0.9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theater * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
